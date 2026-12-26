@@ -28,7 +28,7 @@ html, body {
 #app {
   height: 100vh;
   display: grid;
-  grid-template-rows: 44px 1fr 28px;
+  grid-template-rows: auto 1fr 28px;
   grid-template-columns: 208px 1fr;
   grid-template-areas:
     "top top"
@@ -42,7 +42,8 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 6px 12px;
   background: var(--chassis);
   border-bottom: 1px solid var(--hairline);
 }
@@ -61,7 +62,7 @@ header {
 }
 /* the transport reads as clusters of related controls, hairline-separated the
    way the panels on a bench instrument are, instead of one undifferentiated row */
-.transport { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.transport { display: flex; flex-wrap: wrap; flex: 1 1 0; gap: 6px 10px; align-items: center; min-width: 0; }
 .transport .grp {
   display: flex;
   gap: 4px;
@@ -168,7 +169,7 @@ select {
 }
 @media (max-width: 1080px) {
   .pen input { width: 72px; }
-  header { gap: 8px; padding: 0 8px; }
+  header { gap: 8px; padding: 6px 8px; }
 }
 
 /* ---- ink wells: what each mouse button holds ---- */
@@ -668,8 +669,8 @@ kbd {
   position: relative;
 }
 #intro li::before { content: "·"; position: absolute; left: 3px; color: var(--accent-l); }
-#intro .introbtns { display: flex; gap: 6px; margin-top: 14px; }
-#intro .introbtns button:last-child { margin-left: auto; }
+#intro .introbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+#intro .introbtns button { white-space: nowrap; }
 @keyframes introin {
   from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); }
   to { opacity: 1; transform: translate(-50%, -50%); }
@@ -782,12 +783,13 @@ kbd {
   /* the whole bar swipes rather than any control being dropped from it */
   header {
     min-width: 0;
+    padding-block: 0;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
   }
   header::-webkit-scrollbar { display: none; }
-  .transport { min-width: 0; }
+  .transport { flex: none; flex-wrap: nowrap; }
   .transport .grp { flex: none; }
   .wells { flex: none; }
   .well b, .well { font-size: 10px; }

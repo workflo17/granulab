@@ -762,9 +762,10 @@ if (pending) {
   localStorage.removeItem(PENDING_KEY);
   try { loadAll(fromB64(pending)); } catch { /* a bad park is not worth a boot failure */ }
 }
-// a first-time visitor meets a blank grid and 106 elements; say the three
-// things that get them painting, once, and never again
-if (!localStorage.getItem("granulab-intro") && location.hash === "") ui.showIntro();
+// a first-time visitor meets 106 elements; say the three things that get them
+// painting, once, and never again
+const firstVisit = !localStorage.getItem("granulab-intro") && location.hash === "";
+if (firstVisit) ui.showIntro();
 for (const id of customIds) ui.addElementButton(id); // persisted customs
 const bgHash = location.hash.match(/bg=(\d)/); // shot harness can pick a BG mode
 if (bgHash) renderer.mode = parseInt(bgHash[1]);
@@ -3231,3 +3232,8 @@ window.granulab = {
   },
   stats: () => ({ fps: fpsEma, tickMs: tickEma, dots: world.dots, chunks: world.activeChunkCount(), frame: world.frame }),
 };
+
+// A first visit opens on the demo scene, already running behind the welcome card,
+// so the first thing on screen is matter doing something. It is built here, at
+// the end, because the scene needs every table above it to exist.
+if (firstVisit && world.dots === 0) demoScene();

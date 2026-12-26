@@ -548,13 +548,13 @@ export class Ui {
           <h2>Start here</h2>
           <ul>
             <li>Left button paints, right button erases.</li>
-            <li>Pick what you paint from the rails on the left — <kbd>/</kbd> filters them.</li>
+            <li>Pick what you paint from the rails on the left. <kbd>/</kbd> filters them.</li>
             <li><kbd>Space</kbd> pauses, <kbd>Enter</kbd> steps one frame.</li>
           </ul>
           <div class="introbtns">
-            <button type="button" id="introdemo" class="primary">Load a demo scene</button>
+            <button type="button" id="introclose" class="primary">Explore this scene</button>
+            <button type="button" id="introclear">Start with an empty grid</button>
             <button type="button" id="introhelp">All controls</button>
-            <button type="button" id="introclose">Dismiss</button>
           </div>
         </div>
         <div id="toasts" role="status" aria-live="polite"></div>
@@ -891,11 +891,9 @@ export class Ui {
     this.intro = root.querySelector<HTMLElement>("#intro")!;
     root.querySelector("#introclose")!.addEventListener("click", () => this.dismissIntro());
     root.querySelector("#introhelp")!.addEventListener("click", () => { this.dismissIntro(); this.openHelp(); });
-    root.querySelector("#introdemo")!.addEventListener("click", () => {
+    root.querySelector("#introclear")!.addEventListener("click", () => {
       this.dismissIntro();
-      const sel = root.querySelector<HTMLSelectElement>("#demosel")!;
-      sel.value = "sandbox";
-      hooks.onDemo("sandbox");
+      hooks.onClear();
     });
     // scene gallery: act on submit + e.submitter, never on dialog "close"
     // (embedded browsers can drop the close event entirely)
@@ -1839,7 +1837,7 @@ export class Ui {
     if (!this.helpDialog.open) this.helpDialog.showModal();
   }
 
-  /** the first-run card: a blank grid and 106 elements need a way in */
+  /** the first-run card, shown over the demo scene: 106 elements need a way in */
   showIntro(): void {
     this.intro.hidden = false;
   }
